@@ -91,7 +91,7 @@ function ler(){
   u.onend=function(){restam--;if(restam===0&&!parou){aviso.textContent='Leitura terminada.';btnPausar.textContent='⏸ PAUSAR'}};
   u.onerror=function(e){
    if(parou||e.error==='interrupted'||e.error==='canceled')return;
-   if(e.error==='synthesis-unavailable'||e.error==='voice-unavailable'||e.error==='language-unavailable')aviso.textContent='Este aparelho não conseguiu falar em português. Instale uma voz em português (pt-BR) ou tente outro navegador. ('+e.error+')';
+   if(e.error==='synthesis-unavailable'||e.error==='voice-unavailable'||e.error==='language-unavailable'||e.error==='synthesis-failed')aviso.textContent='Este aparelho não conseguiu falar em português. Instale uma voz em português (pt-BR) ou tente outro navegador. ('+e.error+')';
    else if(e.error==='not-allowed')aviso.textContent='O navegador não permitiu a leitura agora. Toque em OUVIR de novo. (not-allowed)';
    else aviso.textContent='A leitura parou por um erro. Aperte OUVIR para tentar de novo. ('+e.error+')';
   };
