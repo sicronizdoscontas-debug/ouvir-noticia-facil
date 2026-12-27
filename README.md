@@ -25,7 +25,7 @@ Página simples, com letra gigante, para ajudar a população: cole o texto de u
 
 ## Limitações
 
-- A voz em português depende do aparelho e do navegador. Se não houver voz pt-BR, a página avisa e **não lê com sotaque errado**: instale uma voz em português nas configurações de acessibilidade/idioma ou tente outro navegador.
+- A voz em português depende do aparelho e do navegador. Se não houver voz pt-BR, a página avisa e tenta ler com a voz disponível — se não entender: instale uma voz em português nas configurações de acessibilidade/idioma ou tente outro navegador.
 - A página não busca notícias sozinha: você cola o texto. Respeite a fonte e os direitos autorais da notícia.
 - Se a leitura parar no meio, aperte **OUVIR** de novo.
 
