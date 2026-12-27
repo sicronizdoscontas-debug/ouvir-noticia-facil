@@ -8,17 +8,26 @@
 body{font-family:Arial,sans-serif;background:#fff;color:#000;margin:16px;line-height:1.4}
 h1{font-size:44px;margin:8px 0}
 p,label{font-size:26px;font-weight:bold}
+.passos{font-size:28px;font-weight:bold;border:4px solid #000;padding:14px 14px 14px 52px;margin:14px 0}
+.passos li{margin:8px 0}
 input,textarea{width:100%;font-size:30px;padding:14px;box-sizing:border-box;border:4px solid #000;margin:6px 0 18px}
+::placeholder{color:#333;opacity:1}
 textarea{min-height:220px}
 button{display:block;width:100%;font-size:34px;font-weight:bold;padding:20px;margin:14px 0;background:#000;color:#fff;border:4px solid #000;border-radius:12px}
 button:focus,input:focus,textarea:focus{outline:6px solid #f5c400;outline-offset:3px}
 .vel{display:flex;gap:10px}.vel button{font-size:25px;padding:16px 4px}
+.vel button[aria-pressed="true"]{background:#fff;color:#000;text-decoration:underline;text-decoration-thickness:5px}
 #aviso{font-size:27px;font-weight:bold;border:4px solid #000;padding:14px;min-height:40px}
 </style>
 </head>
 <body>
 <h1>Ouvir Notícia Fácil</h1>
-<p>Cole a notícia e aperte OUVIR. Sem login, sem anúncio. O texto fica no seu aparelho.</p>
+<ol class="passos">
+<li>Copie a notícia.</li>
+<li>Cole na caixa grande abaixo.</li>
+<li>Aperte o botão OUVIR.</li>
+</ol>
+<p>Sem login, sem anúncio. O texto fica no seu aparelho.</p>
 <label for="fonte">Fonte da notícia (se quiser)</label>
 <input id="fonte" type="text" placeholder="Exemplo: rádio, jornal, site">
 <label for="data">Data da notícia (se quiser)</label>
@@ -32,14 +41,22 @@ button:focus,input:focus,textarea:focus{outline:6px solid #f5c400;outline-offset
 <button id="limpar" type="button">🧹 LIMPAR</button>
 <p>Velocidade da voz:</p>
 <div class="vel">
-<button type="button" data-vel="0.8">DEVAGAR</button>
-<button type="button" data-vel="0.95">NORMAL</button>
-<button type="button" data-vel="1.15">RÁPIDO</button>
+<button type="button" data-vel="0.8" aria-pressed="false">DEVAGAR</button>
+<button type="button" data-vel="0.95" aria-pressed="true">NORMAL</button>
+<button type="button" data-vel="1.15" aria-pressed="false">RÁPIDO</button>
 </div>
 <p id="aviso" role="status" aria-live="polite">Pronto. Cole a notícia e aperte OUVIR.</p>
 <script>
 var texto=document.getElementById('texto'),fonte=document.getElementById('fonte'),data=document.getElementById('data'),aviso=document.getElementById('aviso'),btnPausar=document.getElementById('pausar');
 var velocidade=0.95,parou=false,restam=0,primeiraSemVoz=0;
+function marcarVelocidade(){
+ document.querySelectorAll('[data-vel]').forEach(function(b){b.setAttribute('aria-pressed',parseFloat(b.getAttribute('data-vel'))===velocidade?'true':'false')});
+}
+try{
+ var salva=parseFloat(localStorage.getItem('ouvir-noticia-velocidade'));
+ if(salva===0.8||salva===0.95||salva===1.15)velocidade=salva;
+}catch(e){}
+marcarVelocidade();
 function vozPt(vozes){return vozes.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt-br')===0})||vozes.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt')===0})||null}
 function pedacos(t){
  var frases=t.replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]*/g)||[t],saida=[];
@@ -91,7 +108,7 @@ btnPausar.onclick=function(){
 };
 document.getElementById('parar').onclick=function(){parou=true;if('speechSynthesis' in window)speechSynthesis.cancel();btnPausar.textContent='⏸ PAUSAR';aviso.textContent='Parado.'};
 document.getElementById('limpar').onclick=function(){parou=true;if('speechSynthesis' in window)speechSynthesis.cancel();texto.value='';fonte.value='';data.value='';btnPausar.textContent='⏸ PAUSAR';aviso.textContent='Tudo limpo. Cole outra notícia.';texto.focus()};
-document.querySelectorAll('[data-vel]').forEach(function(b){b.onclick=function(){velocidade=parseFloat(b.getAttribute('data-vel'));aviso.textContent='Velocidade: '+b.textContent+'. Vale para a próxima leitura.'}});
+document.querySelectorAll('[data-vel]').forEach(function(b){b.onclick=function(){velocidade=parseFloat(b.getAttribute('data-vel'));marcarVelocidade();try{localStorage.setItem('ouvir-noticia-velocidade',String(velocidade))}catch(e){}aviso.textContent='Velocidade: '+b.textContent+'. Vale para a próxima leitura e fica lembrada neste aparelho.'}});
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
 </script>
 </body>
