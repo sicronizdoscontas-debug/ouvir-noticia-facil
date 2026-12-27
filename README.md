@@ -32,3 +32,24 @@ Página simples, com letra gigante, para ajudar a população: cole o texto de u
 ## Licença
 
 MIT — veja o arquivo `LICENSE`. Quem quiser pode estudar, melhorar e reaproveitar, mantendo o aviso de copyright.
+
+## Checklist de teste (acessibilidade)
+
+- [ ] O botão OUVIR é achado sozinho, sem ajuda?
+- [ ] A voz saiu em português ou veio o aviso de instalar voz pt-BR?
+- [ ] Os botões cabem na tela estreita, sem cortar?
+- [ ] Letra gigante e contraste preto/branco estão legíveis?
+- [ ] Pausar/continuar, parar, repetir e limpar ficaram claros?
+- [ ] A velocidade escolhida ficou lembrada ao abrir de novo?
+
+## Como reportar teste ou erro
+
+Abra uma issue com: aparelho e navegador, o que funcionou e o que não funcionou. **Não coloque nome, telefone, e-mail, senha ou print com dado pessoal.**
+
+## Para quem for mexer no código
+
+- Um commit = uma mudança pequena.
+- Não quebrar letra gigante nem contraste: testar em tela estreita antes de commitar.
+- Toda mudança: testar no celular (Android Chrome) antes de fechar a issue.
+- Sem login, sem anúncio, sem coleta de dados. O texto colado nunca sai do aparelho.
+- Mudanças registradas no `CHANGELOG.md`.
