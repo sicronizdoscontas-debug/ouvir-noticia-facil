@@ -39,7 +39,7 @@ button:focus,input:focus,textarea:focus{outline:6px solid #f5c400;outline-offset
 <p id="aviso" role="status" aria-live="polite">Pronto. Cole a notícia e aperte OUVIR.</p>
 <script>
 var texto=document.getElementById('texto'),fonte=document.getElementById('fonte'),data=document.getElementById('data'),aviso=document.getElementById('aviso'),btnPausar=document.getElementById('pausar');
-var velocidade=0.95,parou=false,restam=0;
+var velocidade=0.95,parou=false,restam=0,primeiraSemVoz=0;
 function vozPt(vozes){return vozes.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt-br')===0})||vozes.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt')===0})||null}
 function pedacos(t){
  var frases=t.replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]*/g)||[t],saida=[];
@@ -57,7 +57,13 @@ function ler(){
  if(!texto.value.trim()){aviso.textContent='Cole primeiro o texto da notícia.';texto.focus();return}
  if(!('speechSynthesis' in window)){aviso.textContent='Este navegador não tem leitura em voz alta. Tente outro navegador.';return}
  var vozes=speechSynthesis.getVoices();
- if(vozes.length===0){aviso.textContent='As vozes ainda estão carregando. Espere alguns segundos e aperte OUVIR de novo.';return}
+ if(vozes.length===0){
+  if(!primeiraSemVoz)primeiraSemVoz=Date.now();
+  if(Date.now()-primeiraSemVoz>6000)aviso.textContent='Nenhuma voz apareceu neste aparelho ou navegador. Instale uma voz em português (pt-BR) nas configurações de acessibilidade/idioma ou tente outro navegador.';
+  else aviso.textContent='As vozes ainda estão carregando. Espere alguns segundos e aperte OUVIR de novo.';
+  return;
+ }
+ primeiraSemVoz=0;
  var v=vozPt(vozes);
  if(!v){aviso.textContent='Não achei voz em português neste aparelho, então não vou ler com sotaque errado. Instale uma voz em português (pt-BR) nas configurações de acessibilidade/idioma ou tente outro navegador.';return}
  speechSynthesis.cancel();parou=false;btnPausar.textContent='⏸ PAUSAR';
