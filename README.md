@@ -6,19 +6,26 @@ Página simples, com letra gigante, para ajudar a população: cole o texto de u
 
 **https://sicronizdoscontas-debug.github.io/ouvir-noticia-facil/**
 
-1. Abra o endereço acima no celular ou no computador.
-2. Cole o texto da notícia na caixa grande.
-3. Toque em **OUVIR**. Use **PAUSAR / CONTINUAR**, **PARAR**, **REPETIR** e **LIMPAR** quando precisar. Dá para escolher a velocidade: **DEVAGAR**, **NORMAL** ou **RÁPIDO** (vale para a próxima leitura).
+### Passo a passo no celular
+
+1. Abra a notícia que você quer ouvir.
+2. Segure o dedo sobre o texto, selecione e toque em **Copiar**.
+3. Abra o endereço acima no navegador do celular.
+4. Toque na caixa grande **Texto da notícia**, segure o dedo e toque em **Colar**.
+5. Se quiser, escreva a **Fonte** e a **Data** — a página lê os dois antes da notícia.
+6. Toque em **OUVIR**. Use **PAUSAR/CONTINUAR**, **PARAR**, **REPETIR** e **LIMPAR** quando precisar.
+7. A velocidade **DEVAGAR**, **NORMAL** ou **RÁPIDO** fica lembrada neste aparelho para a próxima vez.
+8. Para achar fácil depois, salve a página nos favoritos ou adicione à tela inicial pelo menu do navegador.
 
 ## Privacidade e segurança
 
-- Sem login, sem cadastro e sem coleta de dados pessoais.
-- O texto colado fica no seu aparelho: a leitura usa a voz do próprio navegador (`speechSynthesis`), sem enviar o texto para servidor nosso.
+- Sem login, sem cadastro, sem anúncio e sem coleta de dados pessoais.
+- O texto colado fica no seu aparelho: a leitura usa a voz do próprio navegador (`speechSynthesis`), sem enviar o texto para servidor nosso. Só a velocidade escolhida fica guardada no aparelho.
 - Nunca cole senha, código, CPF ou dados bancários em nenhuma página.
 
 ## Limitações
 
-- A voz em português depende do aparelho e do navegador; alguns aparelhos podem não ter voz pt-BR instalada. Se faltar, a página avisa e a leitura pode sair com sotaque errado.
+- A voz em português depende do aparelho e do navegador. Se não houver voz pt-BR, a página avisa e **não lê com sotaque errado**: instale uma voz em português nas configurações de acessibilidade/idioma ou tente outro navegador.
 - A página não busca notícias sozinha: você cola o texto. Respeite a fonte e os direitos autorais da notícia.
 - Se a leitura parar no meio, aperte **OUVIR** de novo.
 
