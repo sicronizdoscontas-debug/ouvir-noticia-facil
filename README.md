@@ -2,11 +2,13 @@
 
 Página simples, com letra gigante, para ajudar a população: cole o texto de uma notícia e aperte o botão grande **OUVIR** para escutar em português (pt-BR). Feita para pessoas com catarata, baixa visão ou pouca leitura.
 
-## Como usar
+## Usar agora
 
-1. Abra a página do projeto (GitHub Pages) no celular ou no computador.
+**https://sicronizdoscontas-debug.github.io/ouvir-noticia-facil/**
+
+1. Abra o endereço acima no celular ou no computador.
 2. Cole o texto da notícia na caixa grande.
-3. Toque em **OUVIR**. Use **PAUSAR** / **CONTINUAR** e **PARAR** quando precisar.
+3. Toque em **OUVIR**. Use **PAUSAR / CONTINUAR**, **PARAR**, **REPETIR** e **LIMPAR** quando precisar. Dá para escolher a velocidade: **DEVAGAR**, **NORMAL** ou **RÁPIDO** (vale para a próxima leitura).
 
 ## Privacidade e segurança
 
@@ -16,8 +18,9 @@ Página simples, com letra gigante, para ajudar a população: cole o texto de u
 
 ## Limitações
 
-- A voz em português depende do aparelho e do navegador; alguns aparelhos podem não ter voz pt-BR instalada.
+- A voz em português depende do aparelho e do navegador; alguns aparelhos podem não ter voz pt-BR instalada. Se faltar, a página avisa e a leitura pode sair com sotaque errado.
 - A página não busca notícias sozinha: você cola o texto. Respeite a fonte e os direitos autorais da notícia.
+- Se a leitura parar no meio, aperte **OUVIR** de novo.
 
 ## Licença
 
