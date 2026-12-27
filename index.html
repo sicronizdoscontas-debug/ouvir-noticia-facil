@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouvir Notícia Fácil</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff;color:#000;margin:16px;line-height:1.4}
+h1{font-size:42px;margin:8px 0}
+p,label{font-size:26px}
+textarea{width:100%;min-height:220px;font-size:30px;padding:14px;box-sizing:border-box;border:4px solid #000}
+button{display:block;width:100%;font-size:36px;font-weight:bold;padding:22px;margin:16px 0;background:#000;color:#fff;border:4px solid #000;border-radius:12px}
+button:focus{outline:6px solid #f5c400;outline-offset:3px}
+#aviso{font-size:26px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Ouvir Notícia Fácil</h1>
+<p>Cole a notícia na caixa e aperte OUVIR. Sem login. O texto fica no seu aparelho.</p>
+<label for="texto">Texto da notícia</label>
+<textarea id="texto" placeholder="Cole aqui o texto da notícia"></textarea>
+<button id="ouvir" type="button">▶ OUVIR</button>
+<button id="pausar" type="button">⏸ PAUSAR / CONTINUAR</button>
+<button id="parar" type="button">⏹ PARAR</button>
+<p id="aviso" role="status"></p>
+<script>
+var texto=document.getElementById('texto'),aviso=document.getElementById('aviso');
+function vozPt(){var v=speechSynthesis.getVoices();return v.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt-br')===0})||v.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt')===0})||null}
+document.getElementById('ouvir').onclick=function(){
+ var t=texto.value.trim();
+ if(!t){aviso.textContent='Cole primeiro o texto da notícia.';return}
+ if(!('speechSynthesis' in window)){aviso.textContent='Este navegador não tem leitura em voz alta.';return}
+ speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=0.95;
+ var v=vozPt();if(v){u.voice=v;aviso.textContent='Lendo em português...'}else{aviso.textContent='Não achei voz em português neste aparelho. Vou tentar mesmo assim.'}
+ speechSynthesis.speak(u);
+};
+document.getElementById('pausar').onclick=function(){if(speechSynthesis.paused){speechSynthesis.resume();aviso.textContent='Continuando...'}else if(speechSynthesis.speaking){speechSynthesis.pause();aviso.textContent='Pausado.'}};
+document.getElementById('parar').onclick=function(){speechSynthesis.cancel();aviso.textContent='Parado.'};
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
+</script>
+</body>
+</html>
