@@ -9,8 +9,9 @@ body{font-family:Arial,sans-serif;background:#fff;color:#000;margin:16px;line-he
 h1{font-size:42px;margin:8px 0}
 p,label{font-size:26px}
 textarea{width:100%;min-height:220px;font-size:30px;padding:14px;box-sizing:border-box;border:4px solid #000}
-button{display:block;width:100%;font-size:36px;font-weight:bold;padding:22px;margin:16px 0;background:#000;color:#fff;border:4px solid #000;border-radius:12px}
+button{display:block;width:100%;font-size:34px;font-weight:bold;padding:20px;margin:14px 0;background:#000;color:#fff;border:4px solid #000;border-radius:12px}
 button:focus{outline:6px solid #f5c400;outline-offset:3px}
+.vel{display:flex;gap:10px}.vel button{font-size:26px;padding:16px 4px}
 #aviso{font-size:26px;font-weight:bold}
 </style>
 </head>
@@ -22,21 +23,49 @@ button:focus{outline:6px solid #f5c400;outline-offset:3px}
 <button id="ouvir" type="button">▶ OUVIR</button>
 <button id="pausar" type="button">⏸ PAUSAR / CONTINUAR</button>
 <button id="parar" type="button">⏹ PARAR</button>
-<p id="aviso" role="status"></p>
+<button id="repetir" type="button">↻ REPETIR</button>
+<button id="limpar" type="button">🧹 LIMPAR</button>
+<p>Velocidade da voz:</p>
+<div class="vel">
+<button type="button" data-vel="0.8">DEVAGAR</button>
+<button type="button" data-vel="0.95">NORMAL</button>
+<button type="button" data-vel="1.15">RÁPIDO</button>
+</div>
+<p id="aviso" role="status" aria-live="polite"></p>
 <script>
 var texto=document.getElementById('texto'),aviso=document.getElementById('aviso');
+var velocidade=0.95,parou=false,restam=0;
 function vozPt(){var v=speechSynthesis.getVoices();return v.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt-br')===0})||v.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt')===0})||null}
-document.getElementById('ouvir').onclick=function(){
+function pedacos(t){
+ var frases=t.replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]*/g)||[t],saida=[];
+ frases.forEach(function(f){f=f.trim();while(f.length>180){var corte=f.lastIndexOf(' ',180);if(corte<60)corte=180;saida.push(f.slice(0,corte));f=f.slice(corte).trim()}if(f)saida.push(f)});
+ return saida;
+}
+function ler(){
  var t=texto.value.trim();
  if(!t){aviso.textContent='Cole primeiro o texto da notícia.';return}
  if(!('speechSynthesis' in window)){aviso.textContent='Este navegador não tem leitura em voz alta.';return}
- speechSynthesis.cancel();
- var u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=0.95;
- var v=vozPt();if(v){u.voice=v;aviso.textContent='Lendo em português...'}else{aviso.textContent='Não achei voz em português neste aparelho. Vou tentar mesmo assim.'}
- speechSynthesis.speak(u);
+ speechSynthesis.cancel();parou=false;
+ var v=vozPt(),partes=pedacos(t);restam=partes.length;
+ aviso.textContent=v?'Lendo em português...':'Atenção: não achei voz em português neste aparelho. A leitura pode sair com sotaque errado.';
+ partes.forEach(function(p){
+  var u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=velocidade;if(v)u.voice=v;
+  u.onend=function(){restam--;if(restam===0&&!parou)aviso.textContent='Leitura terminada.'};
+  u.onerror=function(e){if(!parou&&e.error!=='interrupted'&&e.error!=='canceled')aviso.textContent='A leitura parou por um erro do navegador. Aperte OUVIR para tentar de novo.'};
+  speechSynthesis.speak(u);
+ });
+}
+document.getElementById('ouvir').onclick=ler;
+document.getElementById('repetir').onclick=ler;
+document.getElementById('pausar').onclick=function(){
+ if(!('speechSynthesis' in window)){aviso.textContent='Este navegador não tem leitura em voz alta.';return}
+ if(speechSynthesis.paused){speechSynthesis.resume();aviso.textContent='Continuando...'}
+ else if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.pause();aviso.textContent='Pausado. Aperte PAUSAR / CONTINUAR para seguir.'}
+ else aviso.textContent='Nada está sendo lido agora. Aperte OUVIR.';
 };
-document.getElementById('pausar').onclick=function(){if(speechSynthesis.paused){speechSynthesis.resume();aviso.textContent='Continuando...'}else if(speechSynthesis.speaking){speechSynthesis.pause();aviso.textContent='Pausado.'}};
-document.getElementById('parar').onclick=function(){speechSynthesis.cancel();aviso.textContent='Parado.'};
+document.getElementById('parar').onclick=function(){parou=true;if('speechSynthesis' in window)speechSynthesis.cancel();aviso.textContent='Parado.'};
+document.getElementById('limpar').onclick=function(){parou=true;if('speechSynthesis' in window)speechSynthesis.cancel();texto.value='';aviso.textContent='Caixa limpa. Cole outra notícia.';texto.focus()};
+document.querySelectorAll('[data-vel]').forEach(function(b){b.onclick=function(){velocidade=parseFloat(b.getAttribute('data-vel'));aviso.textContent='Velocidade: '+b.textContent+'. Vale para a próxima leitura.'}});
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
 </script>
 </body>
