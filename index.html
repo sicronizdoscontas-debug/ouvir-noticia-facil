@@ -57,7 +57,12 @@ try{
  if(salva===0.8||salva===0.95||salva===1.15)velocidade=salva;
 }catch(e){}
 marcarVelocidade();
-function vozPt(vozes){return vozes.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt-br')===0})||vozes.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('pt')===0})||null}
+function idiomaVoz(x){return (x.lang||'').toLowerCase().replace(/_/g,'-')}
+function vozPt(vozes){
+ return vozes.find(function(x){var l=idiomaVoz(x);return l.indexOf('pt-br')===0||l.indexOf('por-bra')===0})
+ ||vozes.find(function(x){var l=idiomaVoz(x);return l.indexOf('pt')===0||l.indexOf('por')===0})
+ ||null;
+}
 function pedacos(t){
  var frases=t.replace(/\s+/g,' ').match(/[^.!?…]+[.!?…]*/g)||[t],saida=[];
  frases.forEach(function(f){f=f.trim();while(f.length>180){var corte=f.lastIndexOf(' ',180);if(corte<60)corte=180;saida.push(f.slice(0,corte));f=f.slice(corte).trim()}if(f)saida.push(f)});
@@ -74,20 +79,15 @@ function ler(){
  if(!texto.value.trim()){aviso.textContent='Cole primeiro o texto da notícia.';texto.focus();return}
  if(!('speechSynthesis' in window)){aviso.textContent='Este navegador não tem leitura em voz alta. Tente outro navegador.';return}
  var vozes=speechSynthesis.getVoices();
- if(vozes.length===0){
-  if(!primeiraSemVoz)primeiraSemVoz=Date.now();
-  if(Date.now()-primeiraSemVoz>6000)aviso.textContent='Nenhuma voz apareceu neste aparelho ou navegador. Instale uma voz em português (pt-BR) nas configurações de acessibilidade/idioma ou tente outro navegador.';
-  else aviso.textContent='As vozes ainda estão carregando. Espere alguns segundos e aperte OUVIR de novo.';
-  return;
- }
+ if(vozes.length===0&&!primeiraSemVoz){primeiraSemVoz=Date.now();aviso.textContent='As vozes ainda estão carregando. Espere alguns segundos e aperte OUVIR de novo.';return}
+ if(vozes.length===0&&Date.now()-primeiraSemVoz<=6000){aviso.textContent='As vozes ainda estão carregando. Espere alguns segundos e aperte OUVIR de novo.';return}
  primeiraSemVoz=0;
  var v=vozPt(vozes);
- if(!v){aviso.textContent='Não achei voz em português neste aparelho, então não vou ler com sotaque errado. Instale uma voz em português (pt-BR) nas configurações de acessibilidade/idioma ou tente outro navegador.';return}
  speechSynthesis.cancel();parou=false;btnPausar.textContent='⏸ PAUSAR';
  var partes=pedacos(textoCompleto());restam=partes.length;
- aviso.textContent='Lendo em português...';
+ aviso.textContent=v?'Lendo em português...':'Não achei voz em português. Vou tentar ler com a voz disponível; se não entender, instale voz pt-BR nas configurações.';
  partes.forEach(function(p){
-  var u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=velocidade;u.voice=v;
+  var u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=velocidade;if(v)u.voice=v;
   u.onend=function(){restam--;if(restam===0&&!parou){aviso.textContent='Leitura terminada.';btnPausar.textContent='⏸ PAUSAR'}};
   u.onerror=function(e){
    if(parou||e.error==='interrupted'||e.error==='canceled')return;
